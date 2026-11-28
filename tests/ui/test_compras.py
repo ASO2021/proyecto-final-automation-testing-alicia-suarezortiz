@@ -9,6 +9,7 @@ datos_checkout = leer_json("datos/checkout.json")
 
 
 def entrar(driver):
+    """Abre SauceDemo, inicia sesion con un usuario valido y devuelve el inventario."""
     login = LoginPage(driver)
     login.abrir()
     login.login("standard_user", "secret_sauce")
@@ -17,12 +18,14 @@ def entrar(driver):
 
 @pytest.mark.ui
 def test_catalogo_muestra_seis_productos(driver):
+    """Tras iniciar sesion, el catalogo muestra los 6 productos."""
     inventario = entrar(driver)
     assert inventario.cantidad_productos() == 6
 
 
 @pytest.mark.ui
 def test_agregar_producto_al_carrito(driver):
+    """Agregar un producto actualiza el contador del carrito a 1."""
     inventario = entrar(driver)
     inventario.agregar_mochila()
     assert inventario.cantidad_en_carrito() == 1
@@ -30,6 +33,7 @@ def test_agregar_producto_al_carrito(driver):
 
 @pytest.mark.ui
 def test_carrito_contiene_el_producto(driver):
+    """El producto agregado aparece dentro del carrito."""
     inventario = entrar(driver)
     inventario.agregar_mochila()
     inventario.ir_al_carrito()
@@ -38,6 +42,7 @@ def test_carrito_contiene_el_producto(driver):
 
 @pytest.mark.ui
 def test_checkout_completo(driver):
+    """Flujo completo: producto, carrito, datos del comprador y compra finalizada."""
     inventario = entrar(driver)
     inventario.agregar_mochila()
     inventario.ir_al_carrito()
@@ -50,6 +55,7 @@ def test_checkout_completo(driver):
 
 @pytest.mark.ui
 def test_logout(driver):
+    """Cerrar sesion devuelve a la pagina de login."""
     inventario = entrar(driver)
     inventario.logout()
     login = LoginPage(driver)

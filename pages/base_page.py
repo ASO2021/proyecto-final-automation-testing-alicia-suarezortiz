@@ -32,12 +32,15 @@ class BasePage:
         self.driver.save_screenshot(os.path.join(carpeta, f"{numero:02d}_{accion}.png"))
 
     def esperar_visible(self, locator):
+        """Espera hasta que el elemento sea visible y lo devuelve."""
         return self.wait.until(EC.visibility_of_element_located(locator))
 
     def esperar_url(self, fragmento):
+        """Espera hasta que la URL contenga el fragmento indicado."""
         return self.wait.until(EC.url_contains(fragmento))
 
     def click(self, locator):
+        """Espera a que el elemento sea clickeable y hace clic."""
         self.log.info(f"Click en {locator}")
         try:
             self.wait.until(EC.element_to_be_clickable(locator)).click()
@@ -58,6 +61,7 @@ class BasePage:
             self.wait.until(condicion_exito)
 
     def escribir(self, locator, texto):
+        """Limpia el campo y escribe el texto indicado."""
         self.log.info(f"Escribiendo en {locator}")
         campo = self.esperar_visible(locator)
         campo.clear()
@@ -65,4 +69,5 @@ class BasePage:
         self.capturar(f"escribir_{locator[1]}")
 
     def texto(self, locator):
+        """Devuelve el texto visible del elemento."""
         return self.esperar_visible(locator).text

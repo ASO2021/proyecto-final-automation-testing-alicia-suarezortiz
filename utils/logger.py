@@ -3,6 +3,7 @@ import os
 
 
 def get_logger(nombre="framework"):
+    """Devuelve el logger del framework (escribe en consola y en logs/ejecucion.log)."""
     os.makedirs("logs", exist_ok=True)
     logger = logging.getLogger(nombre)
     if not logger.handlers:
