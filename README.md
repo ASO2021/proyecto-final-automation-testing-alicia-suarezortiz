@@ -1,96 +1,44 @@
-# Proyecto Final - Framework de Automatización de Pruebas
+# Proyecto final - Automation Testing (Alicia Suarez Ortiz)
 
-Framework de pruebas automatizadas en Python que combina pruebas de UI (Selenium) y de API (Requests), con reportes HTML, capturas de pantalla automáticas y logging.
+Framework de automatizacion con Python + Pytest + Selenium + Requests, usando Page Object Model.
 
-## Propósito
-Automatizar pruebas sobre un sitio demo y una API pública:
-- **UI:** [SauceDemo](https://www.saucedemo.com) (login, catálogo, carrito, checkout, logout).
-- **API:** [JSONPlaceholder](https://jsonplaceholder.typicode.com) (GET, POST, DELETE y peticiones encadenadas).
+- UI: SauceDemo (https://www.saucedemo.com): login con datos desde CSV, catalogo, carrito, checkout con datos desde JSON y logout.
+- API: JSONPlaceholder (https://jsonplaceholder.typicode.com): GET, POST, DELETE, 404 y peticion encadenada.
 
-## Tecnologías
-- Python 3
-- Pytest
-- Selenium WebDriver
-- Requests
-- pytest-html (reportes)
-- Git y GitHub
-- GitHub Actions (CI)
+## Estructura
 
-## Estructura del proyecto
-```
-├── .github/workflows/tests.yml   # Ejecución automática en GitHub Actions
-├── datos/                        # Datos de prueba (CSV y JSON)
-│   ├── login.csv
-│   └── checkout.json
-├── pages/                        # Page Object Model
-│   ├── base_page.py
-│   ├── login_page.py
-│   ├── inventory_page.py
-│   ├── cart_page.py
-│   └── checkout_page.py
-├── tests/
-│   ├── ui/                       # Pruebas de interfaz
-│   └── api/                      # Pruebas de API
-├── utils/                        # Logger, lectura de datos y reporte de tubos
-├── reports/                      # Reportes HTML
-├── screenshots/                  # Capturas de tests fallidos
-├── logs/                         # Registro de ejecución
-├── conftest.py                   # Fixture del navegador y capturas
-└── pytest.ini                    # Configuración de pytest
-```
+- pages/: Page Objects (login, inventario, carrito, checkout)
+- tests/ui/ y tests/api/: tests de interfaz y de API
+- datos/: datos de prueba (login.csv, checkout.json)
+- utils/: logger y lectores de datos
+- conftest.py: driver de Chrome y captura automatica al fallar
+- galeria.py: arma galeria.html con las pantallas de cada paso
 
-## Instalación
-```
-git clone https://github.com/ASO2021/proyecto-final-automation-testing-alicia-suarezortiz.git
-cd proyecto-final-automation-testing-alicia-suarezortiz
-python -m venv venv
-```
-Activar el entorno virtual:
-- Windows: `venv\Scripts\activate`
-- Linux/Mac: `source venv/bin/activate`
+## Instalacion
 
-Instalar las dependencias:
-```
-pip install -r requirements.txt
-```
-Se necesita tener Google Chrome instalado.
+    python -m venv venv
+    source venv/Scripts/activate
+    pip install -r requirements.txt
 
-## Cómo ejecutar las pruebas
-- Todas las pruebas: `pytest`
-- Solo UI: `pytest -m ui`
-- Solo API: `pytest -m api`
-- Un archivo: `pytest tests/ui/test_login.py`
+(En Linux o Mac se activa con: source venv/bin/activate)
 
-Para correr sin abrir la ventana del navegador (modo headless):
-- Windows (PowerShell): `$env:HEADLESS="1"; pytest`
-- Linux/Mac: `HEADLESS=1 pytest`
+## Ejecucion
 
-Para ver los pasos más despacio con el navegador abierto, se puede agregar una pausa en segundos:
-- Windows (PowerShell): `$env:PAUSA="1"; pytest tests/ui -s`
+    pytest                 # todos los tests
+    pytest -m ui           # solo UI
+    pytest -m api          # solo API
+    HEADLESS=1 pytest      # Chrome sin ventana
 
-## Cómo interpretar los reportes
-- `reports/reporte.html`: lista cada test con su estado (passed/failed) y su duración. Los tests fallidos incluyen una captura de pantalla.
-- `reports/tubos.html`: vista visual de los resultados. Cada test es un tubo de ensayo: verde con burbujas si pasó, rojo si falló.
-- `screenshots/`: capturas guardadas automáticamente al fallar un test. El nombre incluye el test y la fecha y hora.
-- `logs/ejecucion.log`: pasos clave de la ejecución, útil para depurar.
-- En GitHub Actions, los reportes se descargan desde la sección **Artifacts** de cada ejecución.
+Resultados: reports/reporte.html, logs/ejecucion.log y screenshots/ (capturas de tests fallidos).
 
-## Casos de prueba
+## Ver las pantallas paso a paso
 
-**UI (SauceDemo)**
-- Login con datos desde CSV (válido, usuario bloqueado, usuario falso, clave incorrecta).
-- El catálogo muestra 6 productos.
-- Agregar un producto al carrito.
-- El carrito contiene el producto.
-- Checkout completo con datos desde JSON.
-- Logout.
+    PASOS=1 pytest -m ui --junitxml=reports/junit.xml
+    python galeria.py
 
-**API (JSONPlaceholder)**
-- GET de un post existente (status y estructura del JSON).
-- GET de un post inexistente (404).
-- POST para crear un recurso (201).
-- DELETE de un post.
-- Peticiones encadenadas: se obtiene un usuario y con su id se consultan sus posts.
+Luego abrir galeria.html en el navegador.
 
-## Independencia de las pruebas
-Cada test abre y cierra su propio navegador, así que la falla de uno no afecta a los demás.
+## CI
+
+GitHub Actions (.github/workflows/tests.yml) corre los tests en cada push a main y en cada pull request.
+Los reportes y la galeria quedan como artefacto descargable llamado "reportes".

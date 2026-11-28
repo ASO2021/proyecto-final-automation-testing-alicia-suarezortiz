@@ -2,7 +2,7 @@ name: Tests automatizados
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
 
 jobs:
@@ -14,14 +14,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Ejecutar tests
+      - name: Ejecutar tests (Chrome headless, con capturas de cada paso)
         env:
           HEADLESS: "1"
-        run: pytest
+          PASOS: "1"
+        run: pytest --junitxml=reports/junit.xml
+
+      - name: Armar galeria de pantallas
+        if: always()
+        run: python galeria.py
 
       - name: Guardar reportes como artefactos
         if: always()
@@ -32,3 +38,4 @@ jobs:
             reports/
             screenshots/
             logs/
+            galeria.html

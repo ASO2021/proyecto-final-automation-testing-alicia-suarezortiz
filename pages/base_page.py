@@ -1,9 +1,15 @@
 import os
+import re
 import time
 
-from selenium.common.exceptions import TimeoutException
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.common.exceptions import (
+    ElementClickInterceptedException,
+    StaleElementReferenceException,
+    TimeoutException,
+)
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
 from utils.logger import get_logger
 
 
@@ -13,37 +19,50 @@ class BasePage:
         self.wait = WebDriverWait(driver, 10)
         self.log = get_logger()
 
-    def pausa(self):
-        """Pausa opcional para ver los pasos en pantalla (variable PAUSA)."""
-        time.sleep(float(os.getenv("PAUSA", "0")))
+    def capturar(self, accion):
+        if os.getenv("PASOS") != "1":
+            return
+        time.sleep(0.7)
+        prueba = os.getenv("PYTEST_CURRENT_TEST", "test").split("::")[-1].split(" ")[0]
+        prueba = re.sub(r"[^\w\-]", "_", prueba)
+        carpeta = os.path.join("screenshots", "pasos", prueba)
+        os.makedirs(carpeta, exist_ok=True)
+        numero = len(os.listdir(carpeta)) + 1
+        accion = re.sub(r"[^\w\-]", "_", str(accion))[:40]
+        self.driver.save_screenshot(os.path.join(carpeta, f"{numero:02d}_{accion}.png"))
 
     def esperar_visible(self, locator):
         return self.wait.until(EC.visibility_of_element_located(locator))
 
-    def click(self, locator):
-        self.pausa()
-        self.log.info(f"Click en {locator}")
-        self.wait.until(EC.element_to_be_clickable(locator)).click()
+    def esperar_url(self, fragmento):
+        return self.wait.until(EC.url_contains(fragmento))
 
-    def click_seguro(self, locator, esperado):
-        """Click normal. Si no pasa lo esperado, reintenta con JavaScript."""
-        self.pausa()
+    def click(self, locator):
         self.log.info(f"Click en {locator}")
-        self.wait.until(EC.element_to_be_clickable(locator)).click()
         try:
-            WebDriverWait(self.driver, 4).until(esperado)
-        except TimeoutException:
-            self.log.warning(f"El click no tuvo efecto, reintento con JS en {locator}")
+            self.wait.until(EC.element_to_be_clickable(locator)).click()
+        except (ElementClickInterceptedException, StaleElementReferenceException):
+            self.log.warning(f"Clic interceptado en {locator}, reintentando con JS")
             elemento = self.driver.find_element(*locator)
             self.driver.execute_script("arguments[0].click();", elemento)
-            self.wait.until(esperado)
+        self.capturar(f"click_{locator[1]}")
+
+    def click_seguro(self, locator, condicion_exito):
+        self.click(locator)
+        try:
+            WebDriverWait(self.driver, 5).until(condicion_exito)
+        except TimeoutException:
+            self.log.warning(f"Clic sin efecto en {locator}, reintentando con JS")
+            elemento = self.driver.find_element(*locator)
+            self.driver.execute_script("arguments[0].click();", elemento)
+            self.wait.until(condicion_exito)
 
     def escribir(self, locator, texto):
-        self.pausa()
         self.log.info(f"Escribiendo en {locator}")
         campo = self.esperar_visible(locator)
         campo.clear()
         campo.send_keys(texto)
+        self.capturar(f"escribir_{locator[1]}")
 
     def texto(self, locator):
         return self.esperar_visible(locator).text

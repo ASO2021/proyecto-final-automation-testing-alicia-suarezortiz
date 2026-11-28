@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
+
 from pages.base_page import BasePage
 
 
@@ -18,6 +19,7 @@ class InventoryPage(BasePage):
         return self.texto(self.TITULO)
 
     def cantidad_productos(self):
+        self.esperar_visible(self.TITULO)
         return len(self.driver.find_elements(*self.PRODUCTOS))
 
     def agregar_mochila(self):
@@ -34,4 +36,4 @@ class InventoryPage(BasePage):
 
     def logout(self):
         self.click_seguro(self.MENU, EC.visibility_of_element_located(self.LOGOUT))
-        self.click_seguro(self.LOGOUT, EC.visibility_of_element_located(self.BOTON_LOGIN))
+        self.click_seguro(self.LOGOUT, EC.presence_of_element_located(self.BOTON_LOGIN))

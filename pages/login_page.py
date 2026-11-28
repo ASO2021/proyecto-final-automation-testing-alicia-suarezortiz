@@ -12,6 +12,7 @@ class LoginPage(BasePage):
     def abrir(self):
         self.log.info("Abriendo SauceDemo")
         self.driver.get(self.URL)
+        self.capturar("pagina_login")
 
     def login(self, usuario, password):
         self.escribir(self.USUARIO, usuario)

@@ -1,4 +1,11 @@
 venv/
+.venv/
 __pycache__/
 .pytest_cache/
 *.pyc
+logs/*.log
+reports/*.html
+reports/*.xml
+screenshots/*.png
+screenshots/pasos/
+galeria.html

@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 from datetime import datetime
 
 import pytest
@@ -18,9 +19,21 @@ def driver():
     opciones.add_argument("--window-size=1366,768")
     opciones.add_argument("--no-sandbox")
     opciones.add_argument("--disable-dev-shm-usage")
-    opciones.add_argument("--disable-features=PasswordLeakDetection")
-    opciones.add_experimental_option("prefs", {"credentials_enable_service": False, "profile.password_manager_enabled": False})
-    if os.getenv("HEADLESS") == "1":
+    opciones.add_argument("--disable-features=PasswordLeakDetection,PasswordManagerOnboarding")
+    opciones.add_argument("--incognito")
+    opciones.add_argument("--disable-notifications")
+    opciones.add_argument("--disable-save-password-bubble")
+    opciones.add_experimental_option("excludeSwitches", ["enable-automation"])
+    opciones.add_experimental_option(
+        "prefs",
+        {
+            "credentials_enable_service": False,
+            "profile.password_manager_enabled": False,
+            "profile.password_manager_leak_detection": False,
+        },
+    )
+    sin_pantalla = sys.platform.startswith("linux") and not os.getenv("DISPLAY")
+    if os.getenv("HEADLESS") == "1" or sin_pantalla:
         opciones.add_argument("--headless=new")
     driver = webdriver.Chrome(options=opciones)
     log.info("Navegador iniciado")
@@ -50,16 +63,3 @@ def pytest_runtest_makereport(item, call):
             extras = getattr(reporte, "extras", [])
             extras.append(pytest_html.extras.png(driver.get_screenshot_as_base64()))
             reporte.extras = extras
-
-
-resultados = []
-
-
-def pytest_runtest_logreport(report):
-    if report.when == "call" or (report.when == "setup" and (report.failed or report.skipped)):
-        resultados.append((report.nodeid, report.outcome, report.duration))
-
-
-def pytest_sessionfinish(session, exitstatus):
-    from utils.tubos import generar_tubos
-    generar_tubos(resultados)
