@@ -13,4 +13,4 @@ class CartPage(BasePage):
 
     def ir_a_checkout(self):
         self.wait.until(EC.url_contains("cart.html"))
-        self.click(self.CHECKOUT)
+        self.click_seguro(self.CHECKOUT, EC.url_contains("checkout-step-one"))

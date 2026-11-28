@@ -1,4 +1,5 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 
 
@@ -15,10 +16,10 @@ class CheckoutPage(BasePage):
         self.escribir(self.NOMBRE, nombre)
         self.escribir(self.APELLIDO, apellido)
         self.escribir(self.CP, cp)
-        self.click(self.CONTINUAR)
+        self.click_seguro(self.CONTINUAR, EC.url_contains("checkout-step-two"))
 
     def finalizar(self):
-        self.click(self.FINALIZAR)
+        self.click_seguro(self.FINALIZAR, EC.url_contains("checkout-complete"))
 
     def mensaje_confirmacion(self):
         return self.texto(self.CONFIRMACION)

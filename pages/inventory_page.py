@@ -1,4 +1,5 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 
 
@@ -11,6 +12,7 @@ class InventoryPage(BasePage):
     BADGE = (By.CLASS_NAME, "shopping_cart_badge")
     MENU = (By.ID, "react-burger-menu-btn")
     LOGOUT = (By.ID, "logout_sidebar_link")
+    BOTON_LOGIN = (By.ID, "login-button")
 
     def titulo(self):
         return self.texto(self.TITULO)
@@ -19,18 +21,17 @@ class InventoryPage(BasePage):
         return len(self.driver.find_elements(*self.PRODUCTOS))
 
     def agregar_mochila(self):
-        self.click(self.BOTON_AGREGAR)
+        self.click_seguro(self.BOTON_AGREGAR, EC.visibility_of_element_located(self.BOTON_QUITAR))
 
     def quitar_mochila(self):
-        self.click(self.BOTON_QUITAR)
+        self.click_seguro(self.BOTON_QUITAR, EC.visibility_of_element_located(self.BOTON_AGREGAR))
 
     def cantidad_en_carrito(self):
         return int(self.texto(self.BADGE))
 
     def ir_al_carrito(self):
-        self.click(self.CARRITO)
+        self.click_seguro(self.CARRITO, EC.url_contains("cart.html"))
 
     def logout(self):
-        self.click(self.MENU)
-        self.esperar_visible(self.LOGOUT)
-        self.click(self.LOGOUT)
+        self.click_seguro(self.MENU, EC.visibility_of_element_located(self.LOGOUT))
+        self.click_seguro(self.LOGOUT, EC.visibility_of_element_located(self.BOTON_LOGIN))

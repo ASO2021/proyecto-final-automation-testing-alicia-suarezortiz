@@ -50,3 +50,16 @@ def pytest_runtest_makereport(item, call):
             extras = getattr(reporte, "extras", [])
             extras.append(pytest_html.extras.png(driver.get_screenshot_as_base64()))
             reporte.extras = extras
+
+
+resultados = []
+
+
+def pytest_runtest_logreport(report):
+    if report.when == "call" or (report.when == "setup" and (report.failed or report.skipped)):
+        resultados.append((report.nodeid, report.outcome, report.duration))
+
+
+def pytest_sessionfinish(session, exitstatus):
+    from utils.tubos import generar_tubos
+    generar_tubos(resultados)
