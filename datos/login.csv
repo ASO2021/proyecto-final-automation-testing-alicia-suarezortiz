@@ -1,0 +1,5 @@
+usuario,password,debe_entrar
+standard_user,secret_sauce,si
+locked_out_user,secret_sauce,no
+usuario_falso,clave_mala,no
+standard_user,clave_mala,no

@@ -1,0 +1,239 @@
+2026-11-28 14:55:57,382 | INFO | GET /posts/1 -> 200
+2026-11-28 14:55:57,383 | INFO | test_get_post_existente -> PASSED
+2026-11-28 14:55:57,439 | INFO | test_get_post_inexistente_devuelve_404 -> PASSED
+2026-11-28 14:55:57,501 | INFO | POST /posts -> 201
+2026-11-28 14:55:57,502 | INFO | test_post_crea_recurso -> PASSED
+2026-11-28 14:55:57,582 | INFO | test_delete_post -> PASSED
+2026-11-28 14:55:57,699 | INFO | test_encadenado_usuario_y_sus_posts -> PASSED
+2026-11-28 14:56:00,079 | INFO | Navegador iniciado
+2026-11-28 14:56:00,081 | INFO | Abriendo SauceDemo
+2026-11-28 14:56:00,481 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:56:00,700 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:56:00,799 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:56:00,966 | INFO | test_catalogo_muestra_seis_productos -> PASSED
+2026-11-28 14:56:01,077 | INFO | Navegador cerrado
+2026-11-28 14:56:01,659 | INFO | Navegador iniciado
+2026-11-28 14:56:01,662 | INFO | Abriendo SauceDemo
+2026-11-28 14:56:01,946 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:56:02,122 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:56:02,357 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:56:02,488 | INFO | Click en ('css selector', "[data-test='add-to-cart-sauce-labs-backpack']")
+2026-11-28 14:56:02,631 | INFO | test_agregar_producto_al_carrito -> PASSED
+2026-11-28 14:56:02,743 | INFO | Navegador cerrado
+2026-11-28 14:56:03,340 | INFO | Navegador iniciado
+2026-11-28 14:56:03,341 | INFO | Abriendo SauceDemo
+2026-11-28 14:56:03,544 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:56:03,743 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:56:03,842 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:56:03,926 | INFO | Click en ('css selector', "[data-test='add-to-cart-sauce-labs-backpack']")
+2026-11-28 14:56:04,509 | INFO | Click en ('class name', 'shopping_cart_link')
+2026-11-28 14:56:04,602 | INFO | test_carrito_contiene_el_producto -> FAILED
+2026-11-28 14:56:04,678 | ERROR | Test fallido, captura guardada en screenshots/test_carrito_contiene_el_producto_20261128_145604.png
+2026-11-28 14:56:04,843 | INFO | Navegador cerrado
+2026-11-28 14:56:05,455 | INFO | Navegador iniciado
+2026-11-28 14:56:05,456 | INFO | Abriendo SauceDemo
+2026-11-28 14:56:05,880 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:56:06,131 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:56:06,244 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:56:06,323 | INFO | Click en ('css selector', "[data-test='add-to-cart-sauce-labs-backpack']")
+2026-11-28 14:56:06,471 | INFO | Click en ('class name', 'shopping_cart_link')
+2026-11-28 14:56:06,539 | INFO | Click en ('id', 'checkout')
+2026-11-28 14:56:16,757 | INFO | test_checkout_completo -> FAILED
+2026-11-28 14:56:16,817 | ERROR | Test fallido, captura guardada en screenshots/test_checkout_completo_20261128_145616.png
+2026-11-28 14:56:17,000 | INFO | Navegador cerrado
+2026-11-28 14:56:17,606 | INFO | Navegador iniciado
+2026-11-28 14:56:17,608 | INFO | Abriendo SauceDemo
+2026-11-28 14:56:17,837 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:56:18,002 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:56:18,088 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:56:18,171 | INFO | Click en ('id', 'react-burger-menu-btn')
+2026-11-28 14:56:18,303 | INFO | Click en ('id', 'logout_sidebar_link')
+2026-11-28 14:56:18,955 | INFO | test_logout -> FAILED
+2026-11-28 14:56:19,031 | ERROR | Test fallido, captura guardada en screenshots/test_logout_20261128_145618.png
+2026-11-28 14:56:19,193 | INFO | Navegador cerrado
+2026-11-28 14:56:19,717 | INFO | Navegador iniciado
+2026-11-28 14:56:19,718 | INFO | Abriendo SauceDemo
+2026-11-28 14:56:19,952 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:56:20,096 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:56:20,201 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:56:20,370 | INFO | test_login_con_datos_csv[standard_user-secret_sauce-si] -> PASSED
+2026-11-28 14:56:20,453 | INFO | Navegador cerrado
+2026-11-28 14:56:21,043 | INFO | Navegador iniciado
+2026-11-28 14:56:21,044 | INFO | Abriendo SauceDemo
+2026-11-28 14:56:21,264 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:56:21,408 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:56:21,490 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:56:21,606 | INFO | test_login_con_datos_csv[locked_out_user-secret_sauce-no] -> PASSED
+2026-11-28 14:56:21,693 | INFO | Navegador cerrado
+2026-11-28 14:56:22,263 | INFO | Navegador iniciado
+2026-11-28 14:56:22,266 | INFO | Abriendo SauceDemo
+2026-11-28 14:56:22,552 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:56:22,702 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:56:22,891 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:56:23,092 | INFO | test_login_con_datos_csv[usuario_falso-clave_mala-no] -> PASSED
+2026-11-28 14:56:23,189 | INFO | Navegador cerrado
+2026-11-28 14:56:23,753 | INFO | Navegador iniciado
+2026-11-28 14:56:23,755 | INFO | Abriendo SauceDemo
+2026-11-28 14:56:24,015 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:56:24,202 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:56:24,280 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:56:24,388 | INFO | test_login_con_datos_csv[standard_user-clave_mala-no] -> PASSED
+2026-11-28 14:56:24,470 | INFO | Navegador cerrado
+2026-11-28 14:58:38,317 | INFO | GET /posts/1 -> 200
+2026-11-28 14:58:38,319 | INFO | test_get_post_existente -> PASSED
+2026-11-28 14:58:38,378 | INFO | test_get_post_inexistente_devuelve_404 -> PASSED
+2026-11-28 14:58:38,442 | INFO | POST /posts -> 201
+2026-11-28 14:58:38,443 | INFO | test_post_crea_recurso -> PASSED
+2026-11-28 14:58:38,504 | INFO | test_delete_post -> PASSED
+2026-11-28 14:58:38,615 | INFO | test_encadenado_usuario_y_sus_posts -> PASSED
+2026-11-28 14:58:39,232 | INFO | Navegador iniciado
+2026-11-28 14:58:39,236 | INFO | Abriendo SauceDemo
+2026-11-28 14:58:39,498 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:58:39,686 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:58:39,802 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:58:39,941 | INFO | test_catalogo_muestra_seis_productos -> PASSED
+2026-11-28 14:58:40,038 | INFO | Navegador cerrado
+2026-11-28 14:58:40,571 | INFO | Navegador iniciado
+2026-11-28 14:58:40,572 | INFO | Abriendo SauceDemo
+2026-11-28 14:58:40,811 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:58:40,994 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:58:41,076 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:58:41,158 | INFO | Click en ('css selector', "[data-test='add-to-cart-sauce-labs-backpack']")
+2026-11-28 14:58:41,301 | INFO | test_agregar_producto_al_carrito -> PASSED
+2026-11-28 14:58:41,385 | INFO | Navegador cerrado
+2026-11-28 14:58:41,910 | INFO | Navegador iniciado
+2026-11-28 14:58:41,913 | INFO | Abriendo SauceDemo
+2026-11-28 14:58:42,129 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:58:42,301 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:58:42,391 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:58:42,476 | INFO | Click en ('css selector', "[data-test='add-to-cart-sauce-labs-backpack']")
+2026-11-28 14:58:42,596 | INFO | Click en ('class name', 'shopping_cart_link')
+2026-11-28 14:58:42,696 | INFO | test_carrito_contiene_el_producto -> PASSED
+2026-11-28 14:58:42,802 | INFO | Navegador cerrado
+2026-11-28 14:58:43,400 | INFO | Navegador iniciado
+2026-11-28 14:58:43,403 | INFO | Abriendo SauceDemo
+2026-11-28 14:58:43,617 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:58:43,758 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:58:43,860 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:58:43,941 | INFO | Click en ('css selector', "[data-test='add-to-cart-sauce-labs-backpack']")
+2026-11-28 14:58:44,071 | INFO | Click en ('class name', 'shopping_cart_link')
+2026-11-28 14:58:54,269 | INFO | test_checkout_completo -> FAILED
+2026-11-28 14:58:54,329 | ERROR | Test fallido, captura guardada en screenshots/test_checkout_completo_20261128_145854.png
+2026-11-28 14:58:54,477 | INFO | Navegador cerrado
+2026-11-28 14:58:54,994 | INFO | Navegador iniciado
+2026-11-28 14:58:54,997 | INFO | Abriendo SauceDemo
+2026-11-28 14:58:55,263 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:58:55,407 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:58:55,549 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:58:55,681 | INFO | Click en ('id', 'react-burger-menu-btn')
+2026-11-28 14:58:56,373 | INFO | Click en ('id', 'logout_sidebar_link')
+2026-11-28 14:59:06,626 | INFO | test_logout -> FAILED
+2026-11-28 14:59:06,698 | ERROR | Test fallido, captura guardada en screenshots/test_logout_20261128_145906.png
+2026-11-28 14:59:06,876 | INFO | Navegador cerrado
+2026-11-28 14:59:07,566 | INFO | Navegador iniciado
+2026-11-28 14:59:07,568 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:07,821 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:07,954 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:08,038 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:08,214 | INFO | test_login_con_datos_csv[standard_user-secret_sauce-si] -> PASSED
+2026-11-28 14:59:08,306 | INFO | Navegador cerrado
+2026-11-28 14:59:08,870 | INFO | Navegador iniciado
+2026-11-28 14:59:08,875 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:09,098 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:09,263 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:09,349 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:09,456 | INFO | test_login_con_datos_csv[locked_out_user-secret_sauce-no] -> PASSED
+2026-11-28 14:59:09,541 | INFO | Navegador cerrado
+2026-11-28 14:59:10,099 | INFO | Navegador iniciado
+2026-11-28 14:59:10,104 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:10,349 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:10,495 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:10,583 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:10,689 | INFO | test_login_con_datos_csv[usuario_falso-clave_mala-no] -> PASSED
+2026-11-28 14:59:10,771 | INFO | Navegador cerrado
+2026-11-28 14:59:11,335 | INFO | Navegador iniciado
+2026-11-28 14:59:11,339 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:11,598 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:11,739 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:11,826 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:11,936 | INFO | test_login_con_datos_csv[standard_user-clave_mala-no] -> PASSED
+2026-11-28 14:59:12,019 | INFO | Navegador cerrado
+2026-11-28 14:59:23,922 | INFO | GET /posts/1 -> 200
+2026-11-28 14:59:23,924 | INFO | test_get_post_existente -> PASSED
+2026-11-28 14:59:23,976 | INFO | test_get_post_inexistente_devuelve_404 -> PASSED
+2026-11-28 14:59:24,029 | INFO | POST /posts -> 201
+2026-11-28 14:59:24,030 | INFO | test_post_crea_recurso -> PASSED
+2026-11-28 14:59:24,093 | INFO | test_delete_post -> PASSED
+2026-11-28 14:59:24,193 | INFO | test_encadenado_usuario_y_sus_posts -> PASSED
+2026-11-28 14:59:24,791 | INFO | Navegador iniciado
+2026-11-28 14:59:24,792 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:25,037 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:25,182 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:25,303 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:25,452 | INFO | test_catalogo_muestra_seis_productos -> PASSED
+2026-11-28 14:59:25,555 | INFO | Navegador cerrado
+2026-11-28 14:59:26,153 | INFO | Navegador iniciado
+2026-11-28 14:59:26,154 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:26,450 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:26,590 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:26,716 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:26,797 | INFO | Click en ('css selector', "[data-test='add-to-cart-sauce-labs-backpack']")
+2026-11-28 14:59:26,940 | INFO | test_agregar_producto_al_carrito -> PASSED
+2026-11-28 14:59:27,046 | INFO | Navegador cerrado
+2026-11-28 14:59:27,580 | INFO | Navegador iniciado
+2026-11-28 14:59:27,582 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:27,808 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:27,945 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:28,027 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:28,115 | INFO | Click en ('css selector', "[data-test='add-to-cart-sauce-labs-backpack']")
+2026-11-28 14:59:28,261 | INFO | Click en ('class name', 'shopping_cart_link')
+2026-11-28 14:59:28,346 | INFO | test_carrito_contiene_el_producto -> PASSED
+2026-11-28 14:59:28,436 | INFO | Navegador cerrado
+2026-11-28 14:59:29,020 | INFO | Navegador iniciado
+2026-11-28 14:59:29,021 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:29,364 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:29,512 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:29,589 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:29,666 | INFO | Click en ('css selector', "[data-test='add-to-cart-sauce-labs-backpack']")
+2026-11-28 14:59:30,254 | INFO | Click en ('class name', 'shopping_cart_link')
+2026-11-28 14:59:40,428 | INFO | test_checkout_completo -> FAILED
+2026-11-28 14:59:40,492 | ERROR | Test fallido, captura guardada en screenshots/test_checkout_completo_20261128_145940.png
+2026-11-28 14:59:40,645 | INFO | Navegador cerrado
+2026-11-28 14:59:41,160 | INFO | Navegador iniciado
+2026-11-28 14:59:41,162 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:41,368 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:41,502 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:41,587 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:41,675 | INFO | Click en ('id', 'react-burger-menu-btn')
+2026-11-28 14:59:42,331 | INFO | Click en ('id', 'logout_sidebar_link')
+2026-11-28 14:59:52,580 | INFO | test_logout -> FAILED
+2026-11-28 14:59:52,635 | ERROR | Test fallido, captura guardada en screenshots/test_logout_20261128_145952.png
+2026-11-28 14:59:52,773 | INFO | Navegador cerrado
+2026-11-28 14:59:53,241 | INFO | Navegador iniciado
+2026-11-28 14:59:53,243 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:53,488 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:53,620 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:53,702 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:53,868 | INFO | test_login_con_datos_csv[standard_user-secret_sauce-si] -> PASSED
+2026-11-28 14:59:53,950 | INFO | Navegador cerrado
+2026-11-28 14:59:54,507 | INFO | Navegador iniciado
+2026-11-28 14:59:54,511 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:54,776 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:54,920 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:55,001 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:55,110 | INFO | test_login_con_datos_csv[locked_out_user-secret_sauce-no] -> PASSED
+2026-11-28 14:59:55,198 | INFO | Navegador cerrado
+2026-11-28 14:59:55,712 | INFO | Navegador iniciado
+2026-11-28 14:59:55,716 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:55,943 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:56,086 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:56,169 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:56,325 | INFO | test_login_con_datos_csv[usuario_falso-clave_mala-no] -> PASSED
+2026-11-28 14:59:56,406 | INFO | Navegador cerrado
+2026-11-28 14:59:57,220 | INFO | Navegador iniciado
+2026-11-28 14:59:57,228 | INFO | Abriendo SauceDemo
+2026-11-28 14:59:57,460 | INFO | Escribiendo en ('id', 'user-name')
+2026-11-28 14:59:57,607 | INFO | Escribiendo en ('id', 'password')
+2026-11-28 14:59:57,686 | INFO | Click en ('id', 'login-button')
+2026-11-28 14:59:57,794 | INFO | test_login_con_datos_csv[standard_user-clave_mala-no] -> PASSED
+2026-11-28 14:59:57,876 | INFO | Navegador cerrado
